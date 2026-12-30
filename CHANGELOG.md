@@ -30,6 +30,7 @@ All notable changes to this project are recorded here.
 
 ### Fixed
 
+- Errors in a `.json` provision file that holds a list name the item (item N) they are about (#334).
 - Errors in a `.jsonl` provision file read by `regllm build` name the file and line number (#139).
 - Errors in a JSON crosswalk file name the link (links[N]) they are about (#329).
 - Offline eCFR reads report every `--select` with no matching section in the saved files (#314).

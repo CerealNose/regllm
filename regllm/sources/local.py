@@ -60,8 +60,11 @@ def _json_rows(text: str, path: Path) -> Iterator[tuple[str, Any]]:
             loaded = json.loads(text)
         except json.JSONDecodeError as exc:
             raise SourceError(f"{path}: invalid JSON ({exc.msg})") from exc
-        for row in loaded if isinstance(loaded, list) else [loaded]:
-            yield str(path), row
+        if isinstance(loaded, list):
+            for number, row in enumerate(loaded, start=1):
+                yield f"{path}: item {number}", row
+        else:
+            yield str(path), loaded
 
 
 class LocalTextAdapter:

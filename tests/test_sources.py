@@ -58,12 +58,31 @@ def test_jsonl_errors_name_the_physical_line(tmp_path, row, reason):
     assert reason in str(caught.value)
 
 
-def test_json_errors_still_name_only_the_file(tmp_path):
+def test_json_non_object_names_the_item(tmp_path):
     path = tmp_path / "p.json"
     path.write_text("[null]", encoding="utf-8")
     with pytest.raises(SourceError) as caught:
         list(LocalTextAdapter(tmp_path).provisions())
-    assert str(caught.value) == f"{path}: each provision must be a JSON object"
+    assert str(caught.value) == f"{path}: item 1: each provision must be a JSON object"
+
+
+def test_json_schema_error_names_the_item(tmp_path):
+    path = tmp_path / "p.json"
+    rows = [make_provision().to_dict(), make_provision(jurisdiction="us").to_dict()]
+    path.write_text(json.dumps(rows), encoding="utf-8")
+    with pytest.raises(SourceError) as caught:
+        list(LocalTextAdapter(tmp_path).provisions())
+    assert str(caught.value).startswith(f"{path}: item 2:")
+    assert "jurisdiction" in str(caught.value)
+
+
+def test_json_single_object_error_names_only_the_file(tmp_path):
+    path = tmp_path / "p.json"
+    path.write_text(json.dumps(make_provision(jurisdiction="us").to_dict()), encoding="utf-8")
+    with pytest.raises(SourceError) as caught:
+        list(LocalTextAdapter(tmp_path).provisions())
+    assert str(caught.value).startswith(f"{path}: provision")
+    assert "jurisdiction" in str(caught.value)
 
 
 def test_reads_markdown_json_and_jsonl(tmp_path):
