@@ -26,6 +26,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+dspy = ["dspy>=3.5,<4"]
 llm = ["litellm>=1.40"]
 pydantic-evals = ["pydantic-evals>=2.84.0,<3; python_version >= '3.11'"]
 redact = [

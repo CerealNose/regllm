@@ -473,12 +473,55 @@ wheels = [
 ]
 
 [[package]]
+name = "cloudpickle"
+version = "3.1.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/59/df/0bf7ef6c2534c140bb4c3d787e1557542e50a96b393659efaa4f39f9a45a/cloudpickle-3.1.3.tar.gz", hash = "sha256:cbe9fde14429a5db009ea05ce94e5182cf998c97b96918d50c10f73f9c2f4f33", size = 22576 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a4/42/3b121b42b114919ffc6195a81c1c7065a465f62f46477fbdb87a07699e51/cloudpickle-3.1.3-py3-none-any.whl", hash = "sha256:1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb", size = 22399 },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335 },
+]
+
+[[package]]
+name = "diskcache"
+version = "5.6.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1b/6b/06b84518f61ca6f965c2b68c46d2b2ee90121eff18f101d8a3f59c94d4a3/diskcache-5.6.4.tar.gz", hash = "sha256:2aef168044f9ca1323b7771423b60f63af912430795f82e868891bf4f2f0a21c", size = 68052 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/15/5f/95d2929ca0075b9f0a58661e2b5c3e3eb2f57a934073538655b9dafae726/diskcache-5.6.4-py3-none-any.whl", hash = "sha256:b7e1a5b62f7a3846abce2e809251c681af45e53f6b1f2ef30d354026cdafb622", size = 45631 },
+]
+
+[[package]]
+name = "dspy"
+version = "3.5.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "anyio" },
+    { name = "cachetools" },
+    { name = "certifi" },
+    { name = "cloudpickle" },
+    { name = "diskcache" },
+    { name = "gepa", marker = "python_full_version < '3.15'" },
+    { name = "json-repair" },
+    { name = "jsonschema" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "regex", version = "2026.9.29", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "regex", version = "2026.12.19", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "requests" },
+    { name = "tqdm" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/78/db/a4542c6bc669a6f8f0a687816429a2bfc58a38026f4413cc85b854b1ded6/dspy-3.5.1.tar.gz", hash = "sha256:468c6de2d0150dc266cf4cacb70e969412daf5ecf155f3707243cfbf41892c12", size = 1205875 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/45/4a/f7d980a65fb9d1400f7491e0a5044badb9a83bc86e72e369cb49091c2fa5/dspy-3.5.1-py3-none-any.whl", hash = "sha256:09eb855b864042640dd79483d5aad621ce6c156b79a8d44b2c3f5a43a233b514", size = 1323767 },
 ]
 
 [[package]]
@@ -725,6 +768,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/2b/f5/0eff10cc379be35940b1ff315521f82d079577b0274a0431c52e70f1f78e/genai_prices-0.4.1.tar.gz", hash = "sha256:e4e439fce1134014e2737fd0d56d9db77a7c4978248fc75ce711921d40d480ba", size = 185438 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/11/89/741d4d21df5bd2150d2af704f1de2d4a2ce3963cd6541ec6182d624df1c4/genai_prices-0.4.1-py3-none-any.whl", hash = "sha256:7112e1cb12460a1ad002e1f72f077fe574663310878b9ad347f0e5862cd10bf4", size = 195695 },
+]
+
+[[package]]
+name = "gepa"
+version = "0.1.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/95/56/925779e5690971f1b022f7d107caf015c33ec09560261273ec137e23a8f2/gepa-0.1.4.tar.gz", hash = "sha256:6dd153a676ae5481764860d19286a9c0e8ddb5ef70d7f13044faf24978bdb6b8", size = 351343 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fd/77/5b3a281cfd9caaa9e68349b434cf27f1ca448003ee0067a1ae2184dc52d1/gepa-0.1.4-py3-none-any.whl", hash = "sha256:12b971039599625c156d2231f6d72a29c31a22e9c237689459b5f1a3c353f532", size = 290167 },
 ]
 
 [[package]]
@@ -1310,6 +1362,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/58/8f/c2d608a9db0502ef12390fc33b6697cb2db24b849306f6cd3f0db0a8aced/jpype1-1.8.1-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d4dd4c12d6c254072ee445b7a06b4b8d527d85471a25fa202aa63bb912210a5a", size = 4100258 },
     { url = "https://files.pythonhosted.org/packages/3c/f3/c1a5090235dd6bb37dc00da9181dbf70f1dd12e301f150e5b860c08d294f/jpype1-1.8.1-cp315-cp315t-manylinux_2_24_i686.manylinux_2_28_i686.whl", hash = "sha256:7e5b46bd1fbb1dcfb34808ca477d0828342ce2d23984f50f215669c045d62553", size = 4051628 },
     { url = "https://files.pythonhosted.org/packages/a7/63/3c24b7cffa5c24e85bfbc96bae96f1494185f55517c97ee621a81c156409/jpype1-1.8.1-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:85049079bf4e21a9de85453db749fece14c24fc35f106043b1b373ccf952918c", size = 4188070 },
+]
+
+[[package]]
+name = "json-repair"
+version = "0.64.11"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9e/e7/31d246654733bf86f22d7da12cea3576427cd47cad73d6eb3a586f2f0c13/json_repair-0.64.11.tar.gz", hash = "sha256:5eefab3bf26f02b7c12ecb295442713aec7db47c1c27ad504c84680a97dc3baf", size = 58817 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/34/5d/830e339fde8424954c79a5aaa9963b4f07096bfc5869c028967a05befd54/json_repair-0.64.11-py3-none-any.whl", hash = "sha256:54072db1ce8b6fbeba2035dec2b359870a5f14992ad372f43af44f21c4c40b56", size = 57455 },
 ]
 
 [[package]]
@@ -2801,6 +2862,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+dspy = [
+    { name = "dspy" },
+]
 llm = [
     { name = "litellm" },
 ]
@@ -2822,12 +2886,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "dspy", marker = "extra == 'dspy'", specifier = ">=3.5,<4" },
     { name = "jpype1", marker = "extra == 'redact'", specifier = ">=1.5" },
     { name = "litellm", marker = "extra == 'llm'", specifier = ">=1.40" },
     { name = "pydantic-evals", marker = "python_full_version >= '3.11' and extra == 'pydantic-evals'", specifier = ">=2.84.0,<3" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
-provides-extras = ["llm", "pydantic-evals", "redact"]
+provides-extras = ["dspy", "llm", "pydantic-evals", "redact"]
 
 [package.metadata.requires-dev]
 dev = [

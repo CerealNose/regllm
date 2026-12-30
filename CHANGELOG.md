@@ -4,6 +4,10 @@ All notable changes to this project are recorded here.
 
 ## [Unreleased]
 
+### Added
+
+- DSPy metric and dspy.Example loader backed by the regllm grader.
+
 ### Changed
 
 - `india-code`, `uae-cma`, `vara` and `ksa-cma` are now `user-files` sources and read only local files supplied via `--path`, with no network access (#364).

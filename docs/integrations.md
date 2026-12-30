@@ -15,6 +15,36 @@ regllm eval predictions.jsonl --records out/records.jsonl # score per task
 Every export directory contains a `README.md` with the exact upload and
 training steps for that service.
 
+## Evaluate locally with DSPy
+
+Install `regllm[dspy]`. This offline smoke test uses a fixed answer. Replace
+the dummy model with a local model to evaluate your own program.
+
+```python
+import dspy
+from dspy.utils import DummyLM
+from regllm.integrations.dspy import regllm_metric, to_examples
+from regllm.schema import read_records
+
+examples = to_examples(read_records("out/records.jsonl"))
+evaluate = dspy.Evaluate(devset=examples, metric=regllm_metric, num_threads=1)
+program = dspy.Predict("messages -> answer")
+with dspy.context(lm=DummyLM([{"answer": "Unknown"} for _ in examples])):
+    print(evaluate(program))
+```
+
+Only `messages` goes to the program. The reference `answer` and original
+`record` stay on the example for grading. Use `split="train"` for training.
+The loader and metric make no model calls. Records outside `ships`, including
+those missing a position, require `allow_restricted=True`. Only use that
+option with data you may process locally and keep models and tracing local.
+
+Evaluation returns the exact `grade(record, pred.answer).score`. With a trace,
+even an empty list, the metric accepts scores at or above `fail_under`.
+The CLI has no default cutoff. Bootstrapping requires a perfect score by
+default. For `eval --fail-under 0.8`, use
+`functools.partial(regllm_metric, fail_under=0.8)` for the same cutoff per example.
+
 ## Status of each service
 
 All service facts below were checked against vendor documentation on
