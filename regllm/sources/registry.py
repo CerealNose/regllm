@@ -121,6 +121,14 @@ def _lexcore(o: SourceOptions, client: HttpClient, clock: Clock) -> SourceAdapte
     return lexcore.LexcoreCorpusAdapter(_need(o.path, "--path", "lexcore"))
 
 
+def _one_url(o: SourceOptions, source: str) -> str | None:
+    if len(o.url) > 1:
+        raise SourceError(
+            f"--source {source} takes one --url (the page your files came from), got {len(o.url)}"
+        )
+    return o.url[0] if o.url else None
+
+
 def _files(spec: DocumentSource) -> Callable[[SourceOptions, HttpClient, Clock], SourceAdapter]:
     """Factory for a your-files-only source: the HTTP client is never passed on."""
 
@@ -131,7 +139,7 @@ def _files(spec: DocumentSource) -> Callable[[SourceOptions, HttpClient, Clock],
             instrument=o.instrument,
             language=o.language,
             law_text_ships=o.law_text_ships,
-            source_url=o.url[0] if o.url else None,
+            source_url=_one_url(o, spec.name),
         )
 
     return make
@@ -141,7 +149,9 @@ def _pages(spec: DocumentSource, parse: Any = None) -> Callable[..., SourceAdapt
     """Factory for a fetch-for-user source that reads HTML pages named with --url."""
 
     def make(o: SourceOptions, client: HttpClient, clock: Clock) -> SourceAdapter:
-        if not o.path:
+        if o.path:
+            _one_url(o, spec.name)
+        else:
             _need(o.url, "--url (or --path)", spec.name)
         return FetchedPagesAdapter(
             spec,
@@ -175,7 +185,7 @@ def _cvm(o: SourceOptions, client: HttpClient, clock: Clock) -> SourceAdapter:
     return brazil.CvmFilesAdapter(
         _need(o.path, "--path", "br-cvm"),
         instrument=o.instrument,
-        source_url=o.url[0] if o.url else None,
+        source_url=_one_url(o, "br-cvm"),
     )
 
 

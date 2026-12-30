@@ -418,6 +418,21 @@ FILE_SOURCES = {
 
 
 @pytest.mark.parametrize("name", sorted(FILE_SOURCES))
+def test_file_sources_reject_multiple_urls(tmp_path, name):
+    with pytest.raises(SourceError, match="one --url"):
+        adapter(name, path=str(tmp_path), url=["https://example.org/a", "https://example.org/b"])
+
+
+def test_vara_saved_page_takes_one_url(fixtures_dir):
+    path = str(fixtures_dir / "vara_synthetic_page.html")
+    url = "https://rulebooks.vara.ae/rulebook/a-example-structure"
+    with pytest.raises(SourceError, match="one --url"):
+        adapter("vara", path=path, url=[url, url + "-other"])
+    provs = list(adapter("vara", path=path, url=[url]).provisions())
+    assert provs[0].source_url == url
+
+
+@pytest.mark.parametrize("name", sorted(FILE_SOURCES))
 def test_file_sources_never_fetch(tmp_path, name, monkeypatch):
     write(tmp_path, "doc.txt", FILE_SOURCES[name])
     fetch = FakeFetch()
@@ -448,6 +463,7 @@ def test_india_file_sources_cite_instruments(tmp_path):
         adapter("rbi", path=str(tmp_path / "r"), url=["https://www.rbi.org.in/x"]).provisions()
     )
     assert rbi[0].provision_id == "Master Direction - Example Test Direction, paragraph 1"
+    assert rbi[0].source_url == "https://www.rbi.org.in/x"
     assert rbi[0].source_licence == (
         "Source: Reserve Bank of India, https://www.rbi.org.in/x. Reproduced without modification."
     )
